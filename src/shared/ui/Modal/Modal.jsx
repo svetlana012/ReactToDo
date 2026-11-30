@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import clsx from "clsx";
-import useOutsideClick from "@/hooks/useOutsideClick";
+import useOutsideClick from "@/shared/lib/hooks/useOutsideClick";
 
 import styles from "./Modal.module.scss";
 

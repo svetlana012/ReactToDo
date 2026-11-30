@@ -1,12 +1,12 @@
-import Search from "@/ui/components/Search/Search.jsx";
-import ButtonFilter from "@/ui/button/ButtonFilter/ButtonFilter.jsx";
-import ButtonTheme from "@/ui/button/ButtonTheme/ButtonTheme.jsx";
-import ButtonAdd from "@/ui/button/ButtonAdd/ButtonAdd.jsx";
-import Modal from "@/ui/components/Modal/Modal.jsx";
-import Empty from "@/ui/components/Empty/Empty.jsx";
-import EditModal from "@/ui/components/EditModal/EditModal.jsx";
-import useApp from "@/hooks/useMainPage.jsx";
-import styles from "@/styles/App.module.scss";
+import Search from "@/features/search-note/Search/Search.jsx";
+import ButtonFilter from "@/features/add-note/ui/ButtonFilter/ButtonFilter.jsx";
+import ButtonTheme from "@/features/change-theme/ButtonTheme/ButtonTheme.jsx";
+import ButtonAdd from "@/features/add-note/ui/ButtonAdd/ButtonAdd.jsx";
+import Modal from "@/shared/ui/Modal/Modal.jsx";
+import Empty from "@/shared/ui/Empty/Empty.jsx";
+import EditModal from "@/features/add-note/ui/EditModal/EditModal.jsx";
+import useApp from "@/pages/main-page/useMainPage.jsx";
+import styles from "@/app/styles/App.module.scss";
 
 const MainPage = () => {
   const {

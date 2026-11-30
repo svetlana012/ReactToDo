@@ -1,7 +1,6 @@
 import { useState, useCallback } from "react";
-import useTodo from "./useTodo";
-import { useTheme } from "../context/ThemeContext.jsx";
-import NoteItem from "../ui/components/NoteItem/NoteItem.jsx";
+import { useTheme } from "@/app/providers/theme/ThemeContext.jsx";
+import { useTodo, NoteItem } from "@/entities/note";
 
 const useMainPage = () => {
   const [search, setSearch] = useState("");

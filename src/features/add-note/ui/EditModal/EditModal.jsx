@@ -1,8 +1,8 @@
 import { useState } from "react";
 import clsx from "clsx";
-import useOutsideClick from "@/hooks/useOutsideClick";
+import useOutsideClick from "@/shared/lib/hooks/useOutsideClick";
 
-import modalStyles from "../Modal/Modal.module.scss";
+import modalStyles from "../../../../shared/ui/Modal/Modal.module.scss";
 
 const EditModal = ({ onEdit, onClose, id, title }) => {
   const [value, setValue] = useState(title);

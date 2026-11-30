@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
-import NotePage from "./pages/NotePage/NotePage.jsx";
-import MainPage from "./pages/MainPage/MainPage.jsx";
+import NotePage from "@/pages/note-page/NotePage.jsx";
+import MainPage from "@/pages/main-page/MainPage";
 
 import "./styles/global.scss";
 

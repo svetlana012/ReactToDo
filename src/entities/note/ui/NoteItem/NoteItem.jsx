@@ -1,7 +1,7 @@
 import { memo, useState } from "react";
 import clsx from "clsx";
 import { Link } from "react-router-dom";
-import delay from "@/utils/delay";
+import delay from "@/shared/lib/delay";
 
 import styles from "./NoteItem.module.scss";
 

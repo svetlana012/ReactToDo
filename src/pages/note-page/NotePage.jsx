@@ -1,9 +1,9 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { useTheme } from "@/context/ThemeContext.jsx";
+import { useTheme } from "@/app/providers/theme/ThemeContext.jsx";
 import styles from "./NotePage.module.scss";
-import EditModal from "@/ui/components/EditModal/EditModal.jsx";
-import notesAPI from "@/api/notesAPI.js";
+import EditModal from "@/features/add-note/ui/EditModal/EditModal.jsx";
+import notesAPI from "@/entities/note/api/notesAPI.js";
 
 const NotePage = () => {
   const { id } = useParams();
