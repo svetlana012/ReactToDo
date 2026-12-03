@@ -1,6 +1,6 @@
 import styles from "./Empty.module.scss";
 
-const Empty = () => {
+export const Empty = () => {
   return (
     <div className={styles.empty}>
       <img className={styles.empty__img} src="src/assets/empty.png" alt="" />
@@ -9,4 +9,4 @@ const Empty = () => {
   );
 };
 
-export default Empty;
+

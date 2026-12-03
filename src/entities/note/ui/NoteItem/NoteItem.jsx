@@ -1,16 +1,16 @@
 import { memo, useState } from "react";
 import clsx from "clsx";
 import { Link } from "react-router-dom";
-import delay from "@/shared/lib/delay";
+import { delay } from "@/shared/lib/delay";
 
 import styles from "./NoteItem.module.scss";
 
-const NoteItem = ({ onToggle, onEdit, onDelete, id, isDone, title }) => {
+export const NoteItem = ({ onToggle, onEdit, onDelete, id, isDone, title }) => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
 
   const handleChange = () => {
-    onToggle(id);
+    onToggle(id, !isDone);
   };
 
   const handleDelete = async () => {
@@ -101,4 +101,4 @@ const NoteItem = ({ onToggle, onEdit, onDelete, id, isDone, title }) => {
   );
 };
 
-export default memo(NoteItem);
+

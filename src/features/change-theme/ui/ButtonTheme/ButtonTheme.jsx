@@ -1,8 +1,8 @@
-import { useTheme } from "@/app/providers/theme/ThemeContext.jsx";
+import { useTheme } from "@/shared/theme/ThemeContext.jsx";
 
 import styles from "./ButtonTheme.module.scss";
 
-const ButtonTheme = () => {
+export const ButtonTheme = () => {
   const { theme, setTheme } = useTheme();
   const handleClick = () => {
     setTheme(theme === "light" ? "dark" : "light");
@@ -31,4 +31,4 @@ const ButtonTheme = () => {
   );
 };
 
-export default ButtonTheme;
+

@@ -1,8 +1,8 @@
 import { useState, useCallback } from "react";
-import { useTheme } from "@/app/providers/theme/ThemeContext.jsx";
+import { useTheme } from "@/shared/theme/ThemeContext.jsx";
 import { useTodo, NoteItem } from "@/entities/note";
 
-const useMainPage = () => {
+export const useMainPage = () => {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("ALL");
 
@@ -84,4 +84,4 @@ const useMainPage = () => {
   };
 };
 
-export default useMainPage;
+

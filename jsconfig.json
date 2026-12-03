@@ -4,5 +4,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "src/pages/note-page"]
+  "include": ["src", "src/pages/ui/note-page"]
 }

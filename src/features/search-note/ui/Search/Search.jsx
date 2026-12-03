@@ -1,6 +1,6 @@
 import styles from './Search.module.scss';
 
-const Search = ({ onSearch }) => {
+export const Search = ({ onSearch }) => {
   const handleChange = (event) => {
     onSearch(event.target.value);
   };
@@ -31,4 +31,4 @@ const Search = ({ onSearch }) => {
   );
 };
 
-export default Search;
+

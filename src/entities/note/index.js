@@ -1,2 +1,2 @@
-export { default as useTodo } from "./model/useTodo.js";
-export { default as NoteItem } from "./ui/NoteItem/NoteItem.jsx";
+export { useTodo } from "./model/useTodo.js";
+export { NoteItem } from "./ui/NoteItem/NoteItem.jsx";

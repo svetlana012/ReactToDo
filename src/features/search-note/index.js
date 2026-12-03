@@ -1,1 +1,1 @@
-export { default as Search } from "@/features/search-note/Search/Search.jsx";
+export { Search } from "@/features/search-note/ui/Search/Search.jsx";

@@ -14,7 +14,7 @@ const checkResponse = (response) => {
   return response;
 };
 
-const notesAPI = {
+export const notesAPI = {
   getNotes: () => {
     return fetch(URL)
       .then(checkResponse)
@@ -62,4 +62,4 @@ const notesAPI = {
   },
 };
 
-export default notesAPI;
+

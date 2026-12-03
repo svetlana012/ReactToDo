@@ -2,9 +2,9 @@ import { useState } from "react";
 import clsx from "clsx";
 import useOutsideClick from "@/shared/lib/hooks/useOutsideClick";
 
-import modalStyles from "../../../../shared/ui/Modal/Modal.module.scss";
+import modalStyles from "../../../add-note/ui/Modal/Modal.module.scss";
 
-const EditModal = ({ onEdit, onClose, id, title }) => {
+export const EditModal = ({ onEdit, onClose, id, title }) => {
   const [value, setValue] = useState(title);
   const [error, setError] = useState("");
 
@@ -74,4 +74,4 @@ const EditModal = ({ onEdit, onClose, id, title }) => {
   );
 };
 
-export default EditModal;
+

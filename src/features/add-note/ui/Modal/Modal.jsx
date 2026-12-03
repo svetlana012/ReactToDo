@@ -4,7 +4,7 @@ import useOutsideClick from "@/shared/lib/hooks/useOutsideClick";
 
 import styles from "./Modal.module.scss";
 
-const Modal = ({ onAdd, onClose }) => {
+export const Modal = ({ onAdd, onClose }) => {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
   const inputRef = useRef(null);
@@ -83,4 +83,4 @@ const Modal = ({ onAdd, onClose }) => {
   );
 };
 
-export default Modal;
+

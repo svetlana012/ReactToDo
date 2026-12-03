@@ -1,10 +1,10 @@
 import { Routes, Route } from "react-router-dom";
-import NotePage from "@/pages/note-page/NotePage.jsx";
-import MainPage from "@/pages/main-page/MainPage";
+import { NotePage } from "@/pages/ui";
+import { MainPage } from "@/pages/ui";
 
 import "./styles/global.scss";
 
-const App = () => {
+export const App = () => {
   return (
     <Routes>
       <Route path="/" element={<MainPage />} />
@@ -13,4 +13,4 @@ const App = () => {
   );
 };
 
-export default App;
+

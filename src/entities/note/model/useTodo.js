@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import notesAPI from "../api/notesAPI";
+import { notesAPI } from "../api/notesAPI";
 
-const useTodo = (filter) => {
+export const useTodo = (filter) => {
   const [notes, setNotes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -30,10 +30,10 @@ const useTodo = (filter) => {
       const addedNote = await notesAPI.addNote(newNote);
 
       setNotes((prev) => [...prev, addedNote]);
-      return true
+      return true;
     } catch (error) {
       console.error("Ошибка добавления задачи:", error);
-      return false
+      return false;
     }
   };
 
@@ -83,19 +83,19 @@ const useTodo = (filter) => {
       console.error("Ошибка обновления задачи:", error);
       return false;
     }
-  }, []);  
+  }, []);
 
   const filterToDos = useMemo(() => {
-  if (filter === "INCOMPLETE") {
-    return notes.filter((note) => !note.isDone);
-  }
+    if (filter === "INCOMPLETE") {
+      return notes.filter((note) => !note.isDone);
+    }
 
-  if (filter === "COMPLETE") {
-    return notes.filter((note) => note.isDone);
-  }
+    if (filter === "COMPLETE") {
+      return notes.filter((note) => note.isDone);
+    }
 
-  return notes;
-}, [filter, notes]);
+    return notes;
+  }, [filter, notes]);
 
   return {
     notes,
@@ -107,5 +107,3 @@ const useTodo = (filter) => {
     isLoading,
   };
 };
-
-export default useTodo;

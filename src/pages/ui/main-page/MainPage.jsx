@@ -1,14 +1,14 @@
-import Search from "@/features/search-note/Search/Search.jsx";
-import ButtonFilter from "@/features/add-note/ui/ButtonFilter/ButtonFilter.jsx";
-import ButtonTheme from "@/features/change-theme/ButtonTheme/ButtonTheme.jsx";
-import ButtonAdd from "@/features/add-note/ui/ButtonAdd/ButtonAdd.jsx";
-import Modal from "@/shared/ui/Modal/Modal.jsx";
-import Empty from "@/shared/ui/Empty/Empty.jsx";
-import EditModal from "@/features/add-note/ui/EditModal/EditModal.jsx";
-import useApp from "@/pages/main-page/useMainPage.jsx";
-import styles from "@/app/styles/App.module.scss";
+import { Search } from "@/features/search-note";
+import { ButtonFilter } from "@/features/filter-notes";
+import { ButtonTheme } from "@/features/change-theme";
+import { ButtonAdd } from "@/features/add-note/ui";
+import { Modal } from "@/features/add-note/ui";
+import { Empty } from "@/shared/ui";
+import { EditModal } from "@/features/edit-note";
+import { useMainPage } from "@/pages/ui";
+import styles from "./App.module.scss";
 
-const MainPage = () => {
+export const MainPage = () => {
   const {
     setSearch,
     setFilter,
@@ -22,7 +22,7 @@ const MainPage = () => {
     editingNote,
     renderToDos,
     theme,
-  } = useApp();
+  } = useMainPage();
 
   return (
     <main data-theme={theme}>
@@ -62,4 +62,4 @@ const MainPage = () => {
   );
 };
 
-export default MainPage;
+

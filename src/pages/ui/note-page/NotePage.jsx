@@ -1,11 +1,11 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { useTheme } from "@/app/providers/theme/ThemeContext.jsx";
-import styles from "./NotePage.module.scss";
-import EditModal from "@/features/add-note/ui/EditModal/EditModal.jsx";
-import notesAPI from "@/entities/note/api/notesAPI.js";
+import { useTheme } from "@/shared/theme/ThemeContext.jsx";
+import styles from "@/pages/ui/note-page/NotePage.module.scss";
+import { EditModal } from "@/features/edit-note";
+import { notesAPI } from "@/entities/note/api/notesAPI.js";
 
-const NotePage = () => {
+export const NotePage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [note, setNote] = useState(null);
@@ -133,4 +133,4 @@ const NotePage = () => {
   );
 };
 
-export default NotePage;
+

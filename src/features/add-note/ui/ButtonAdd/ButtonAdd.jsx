@@ -1,6 +1,6 @@
 import styles from "./ButtonAdd.module.scss";
 
-const ButtonAdd = ({ onAddNote }) => {
+export const ButtonAdd = ({ onAddNote }) => {
   return (
     <button
       className={styles["add__btn"]}
@@ -24,4 +24,4 @@ const ButtonAdd = ({ onAddNote }) => {
   );
 };
 
-export default ButtonAdd;
+
