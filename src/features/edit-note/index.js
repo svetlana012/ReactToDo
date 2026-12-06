@@ -1,1 +1,1 @@
-export { EditModal } from "./ui/EditModal/EditModal.jsx";
+export { EditNoteModal } from "./ui/EditNoteModal/EditNoteModal";

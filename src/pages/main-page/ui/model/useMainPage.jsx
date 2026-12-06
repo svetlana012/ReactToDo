@@ -17,7 +17,7 @@ export const useMainPage = () => {
   } = useTodo(filter);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isEditNoteModalOpen, setIsEditNoteModalOpen] = useState(false);
   const [editingNoteId, setEditingNoteId] = useState(null);
 
   const { theme } = useTheme();
@@ -41,18 +41,18 @@ export const useMainPage = () => {
           isDone={note.isDone}
           onToggle={toggleNote}
           onDelete={deleteNote}
-          onEdit={openEditModal}
+          onEdit={openEditNoteModal}
         />
       ));
   };
 
-  const openEditModal = useCallback((id) => {
-    setIsEditModalOpen(true);
+  const openEditNoteModal = useCallback((id) => {
+    setIsEditNoteModalOpen(true);
     setEditingNoteId(id);
   }, []);
 
-  const closeEditModal = () => {
-    setIsEditModalOpen(false);
+  const closeEditNoteModal = () => {
+    setIsEditNoteModalOpen(false);
     setEditingNoteId(null);
   };
 
@@ -71,13 +71,13 @@ export const useMainPage = () => {
     filterToDos,
     isLoading,
     isModalOpen,    
-    isEditModalOpen,    
+    isEditNoteModalOpen,    
     editingNoteId,
     setEditingNoteId,
     openModal,
     closeModal,
-    openEditModal,
-    closeEditModal,
+    openEditNoteModal,
+    closeEditNoteModal,
     editingNote,
     renderToDos,
     theme

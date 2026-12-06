@@ -1,8 +1,8 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useTheme } from "@/shared/theme/ThemeContext.jsx";
-import styles from "@/pages/ui/note-page/NotePage.module.scss";
-import { EditModal } from "@/features/edit-note";
+import styles from "@/pages/note-page/ui/style/NotePage.module.scss";
+import { EditNoteModal } from "@/features/edit-note";
 import { notesAPI } from "@/entities/note/api/notesAPI.js";
 
 export const NotePage = () => {
@@ -12,15 +12,15 @@ export const NotePage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [actionError, setActionError] = useState(null);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isEditNoteModalOpen, setIsEditNoteModalOpen] = useState(false);
   const { theme } = useTheme();
 
-  const handleOpenEditModal = () => {
-    setIsEditModalOpen(true);
+  const handleOpenEditNoteModal = () => {
+    setIsEditNoteModalOpen(true);
   };
 
-  const handleCloseEditModal = () => {
-    setIsEditModalOpen(false);
+  const handleCloseEditNoteModal = () => {
+    setIsEditNoteModalOpen(false);
   };
 
   const handleEdit = async (id, newTitle) => {
@@ -34,7 +34,7 @@ export const NotePage = () => {
         title: newTitle,
       }));
 
-      setIsEditModalOpen(false);
+      setIsEditNoteModalOpen(false);
       return true;
     } catch (err) {
       setActionError(err.message);
@@ -105,7 +105,7 @@ export const NotePage = () => {
           <button
             className={styles.button}
             type="button"
-            onClick={handleOpenEditModal}
+            onClick={handleOpenEditNoteModal}
           >
             Редактировать
           </button>
@@ -120,12 +120,12 @@ export const NotePage = () => {
         <Link className={styles.backLink} to="/">
           К списку задач
         </Link>
-        {isEditModalOpen && (
-          <EditModal
+        {isEditNoteModalOpen && (
+          <EditNoteModal
             id={note.id}
             title={note.title}
             onEdit={handleEdit}
-            onClose={handleCloseEditModal}
+            onClose={handleCloseEditNoteModal}
           />
         )}
       </div>

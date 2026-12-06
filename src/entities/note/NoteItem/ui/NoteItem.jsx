@@ -1,9 +1,9 @@
 import { memo, useState } from "react";
 import clsx from "clsx";
 import { Link } from "react-router-dom";
-import { delay } from "@/shared/lib/delay";
+import { delay } from "@/shared/lib/utils/delay";
 
-import styles from "./NoteItem.module.scss";
+import styles from "../style/NoteItem.module.scss";
 
 export const NoteItem = ({ onToggle, onEdit, onDelete, id, isDone, title }) => {
   const [isDeleting, setIsDeleting] = useState(false);
