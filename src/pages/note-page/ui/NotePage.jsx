@@ -1,9 +1,10 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useTheme } from "@/shared/theme/ThemeContext.jsx";
-import styles from "@/pages/note-page/ui/style/NotePage.module.scss";
+import styles from "@/pages/note-page/ui/NotePage.module.scss";
 import { EditNoteModal } from "@/features/edit-note";
 import { notesAPI } from "@/entities/note/api/notesAPI.js";
+import { Loader } from "@/shared/ui";
 
 export const NotePage = () => {
   const { id } = useParams();
@@ -73,11 +74,7 @@ export const NotePage = () => {
   }, [id]);
 
   if (isLoading) {
-    return (
-      <div className={styles.loaderContainer}>
-        <div className={styles.loader}></div>
-      </div>
-    );
+    return <Loader />;
   }
 
   if (error?.status === 404) {
@@ -132,5 +129,3 @@ export const NotePage = () => {
     </main>
   );
 };
-
-

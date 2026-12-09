@@ -1,13 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 import clsx from "clsx";
-
-import { Modal } from "@/shared/ui";
-
+import { Modal, Loader } from "@/shared/ui";
 import styles from "./AddNoteModal.module.scss";
 
 export const AddNoteModal = ({ onAdd, onClose }) => {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const inputRef = useRef(null);
 
@@ -28,14 +27,23 @@ export const AddNoteModal = ({ onAdd, onClose }) => {
       return;
     }
 
-    const success = await onAdd(newTitle);
+    if (isSubmitting) return;
 
-    if (!success) {
-      setError("Не удалось добавить задачу. Попробуйте ещё раз.");
-      return;
+    setIsSubmitting(true);
+    setError("");
+
+    try {
+      const success = await onAdd(newTitle);
+
+      if (!success) {
+        setError("Не удалось добавить задачу. Попробуйте ещё раз.");
+        return;
+      }
+
+      onClose();
+    } finally {
+      setIsSubmitting(false);
     }
-
-    onClose();
   };
 
   return (
@@ -58,6 +66,7 @@ export const AddNoteModal = ({ onAdd, onClose }) => {
           className={clsx(styles.btn, styles.outline)}
           type="button"
           onClick={onClose}
+          disabled={isSubmitting}
         >
           CANCEL
         </button>
@@ -66,8 +75,9 @@ export const AddNoteModal = ({ onAdd, onClose }) => {
           className={clsx(styles.btn, styles.primary)}
           type="button"
           onClick={handleApply}
+          disabled={isSubmitting}
         >
-          APPLY
+          {isSubmitting ? <Loader isInline /> : "APPLY"}
         </button>
       </div>
     </Modal>

@@ -5,8 +5,8 @@ import { ButtonAdd, AddNoteModal } from "@/features/add-note";
 import { Empty } from "@/shared/ui";
 import { EditNoteModal } from "@/features/edit-note";
 
-import { useMainPage } from "./model/useMainPage";
-import styles from "./style/App.module.scss";
+import { useMainPage } from "@/pages/main-page";
+import styles from "./App.module.scss";
 
 export const MainPage = () => {
   const {
@@ -22,6 +22,8 @@ export const MainPage = () => {
     editingNote,
     renderToDos,
     theme,
+    isEmpty,
+    isLoading,
   } = useMainPage();
 
   return (
@@ -44,17 +46,19 @@ export const MainPage = () => {
             </div>
           </div>
 
-          <ul className={styles.notes}>{renderToDos()}</ul>
-
           <div className={styles.addButton}>
             <ButtonAdd onAddNote={openModal} />
           </div>
 
           {isModalOpen && <AddNoteModal onAdd={addNote} onClose={closeModal} />}
 
-          <div className={styles.empty}>
-            <Empty />
-          </div>
+          {!isLoading && isEmpty ? (
+            <div className={styles.empty}>
+              <Empty />
+            </div>
+          ) : (
+            <ul className={styles.notes}>{renderToDos()}</ul>
+          )}
 
           {isEditNoteModalOpen && editingNote && (
             <EditNoteModal

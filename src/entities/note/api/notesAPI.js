@@ -1,4 +1,4 @@
-const URL = "http://localhost:3001/tasks";
+const URL = "http://localhost:3001/notes";
 
 const headers = {
   "Content-Type": "application/json",

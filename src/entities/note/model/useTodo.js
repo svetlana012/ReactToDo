@@ -37,10 +37,10 @@ export const useTodo = (filter) => {
     }
   };
 
-  const deleteNote = useCallback(async (taskId) => {
+  const deleteNote = useCallback(async (noteId) => {
     try {
-      await notesAPI.deleteNote(taskId);
-      setNotes((prev) => prev.filter((note) => note.id !== taskId));
+      await notesAPI.deleteNote(noteId);
+      setNotes((prev) => prev.filter((note) => note.id !== noteId));
       return true;
     } catch (error) {
       console.error("Ошибка удаления задачи:", error);
@@ -48,13 +48,13 @@ export const useTodo = (filter) => {
     }
   }, []);
 
-  const toggleNote = useCallback(async (taskId, isDone) => {
+  const toggleNote = useCallback(async (noteId, isDone) => {
     try {
-      await notesAPI.toggleNote(taskId, isDone);
+      await notesAPI.toggleNote(noteId, isDone);
 
       setNotes((prev) =>
         prev.map((note) => {
-          if (note.id === taskId) {
+          if (note.id === noteId) {
             return { ...note, isDone };
           }
           return note;

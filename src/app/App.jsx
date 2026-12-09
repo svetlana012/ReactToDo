@@ -1,13 +1,13 @@
 import { Routes, Route } from "react-router-dom";
 import { MainPage, NotePage } from "@/pages";
 
-import "./styles/global.scss";
+import "./global.scss";
 
 export const App = () => {
   return (
     <Routes>
       <Route path="/" element={<MainPage />} />
-      <Route path="/tasks/:id" element={<NotePage />} />
+      <Route path="/notes/:id" element={<NotePage />} />
     </Routes>
   );
 };

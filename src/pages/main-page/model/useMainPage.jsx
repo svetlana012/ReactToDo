@@ -58,6 +58,12 @@ export const useMainPage = () => {
 
   const editingNote = notes.find((note) => note.id === editingNoteId);
 
+  const filteredToDos = filterToDos.filter((note) =>
+    note.title.toLowerCase().includes(search.toLowerCase()),
+  );
+
+  const isEmpty = filteredToDos.length === 0;
+
   return {
     search,
     setSearch,
@@ -70,8 +76,8 @@ export const useMainPage = () => {
     updateNote,
     filterToDos,
     isLoading,
-    isModalOpen,    
-    isEditNoteModalOpen,    
+    isModalOpen,
+    isEditNoteModalOpen,
     editingNoteId,
     setEditingNoteId,
     openModal,
@@ -80,8 +86,7 @@ export const useMainPage = () => {
     closeEditNoteModal,
     editingNote,
     renderToDos,
-    theme
+    theme,
+    isEmpty,
   };
 };
-
-

@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { Link } from "react-router-dom";
 import { delay } from "@/shared/lib/utils/delay";
 
-import styles from "../style/NoteItem.module.scss";
+import styles from "../ui/NoteItem.module.scss";
 
 export const NoteItem = ({ onToggle, onEdit, onDelete, id, isDone, title }) => {
   const [isDeleting, setIsDeleting] = useState(false);
@@ -48,7 +48,7 @@ export const NoteItem = ({ onToggle, onEdit, onDelete, id, isDone, title }) => {
             checked={isDone}
           />
         </label>
-        <Link className={styles.note__text} to={`/tasks/${id}`}>
+        <Link className={styles.note__text} to={`/notes/${id}`}>
           {title}
         </Link>
         <div className={styles.note__actions}>
