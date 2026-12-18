@@ -1,18 +1,19 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { useTheme } from "@/shared/theme/ThemeContext.jsx";
+import { useTheme } from "@/shared/theme/ThemeContext.js";
 import styles from "@/pages/note-page/ui/NotePage.module.scss";
 import { EditNoteModal } from "@/features/edit-note";
-import { notesAPI } from "@/entities/note/api/notesAPI.js";
+import { notesAPI } from "@/entities/note/api/notesAPI";
 import { Loader } from "@/shared/ui";
 
+
 export const NotePage = () => {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [note, setNote] = useState(null);
+  const [note, setNote] = useState<INotes | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [actionError, setActionError] = useState(null);
+  const [error, setError] = useState<Error | null>(null);
+  const [actionError, setActionError] = useState<Error | null>(null);
   const [isEditNoteModalOpen, setIsEditNoteModalOpen] = useState(false);
   const { theme } = useTheme();
 
@@ -24,7 +25,7 @@ export const NotePage = () => {
     setIsEditNoteModalOpen(false);
   };
 
-  const handleEdit = async (id, newTitle) => {
+  const handleEdit = async (id: number, newTitle: string) => {
     setActionError(null);
 
     try {

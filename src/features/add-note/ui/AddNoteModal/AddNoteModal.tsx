@@ -3,23 +3,28 @@ import clsx from "clsx";
 import { Modal, Loader } from "@/shared/ui";
 import styles from "./AddNoteModal.module.scss";
 
-export const AddNoteModal = ({ onAdd, onClose }) => {
+interface IAddNoteModalProps {
+  onAdd: (title: string) => Promise<boolean>;
+  onClose: () => void;
+}
+
+export const AddNoteModal = ({ onAdd, onClose }: IAddNoteModalProps) => {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const handleChange = (event) => {
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value);
     setError("");
   };
 
-  const handleApply = async () => {
+  const handleApply = async (): Promise<void> => {
     const newTitle = value.trim();
 
     if (!newTitle) {
