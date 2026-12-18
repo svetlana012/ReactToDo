@@ -1,11 +1,11 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";  
 
-const useOutsideClick = (onClose) => {
-  const ref = useRef(null);
+const useOutsideClick = (onClose: () => void) => {
+  const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const handleClick = (event) => {
-      if (ref.current && !ref.current.contains(event.target)) {
+    const handleClick = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) {
         onClose();
       }
     };

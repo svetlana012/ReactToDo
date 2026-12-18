@@ -1,7 +1,11 @@
 import styles from "./ButtonFilter.module.scss";
 
-export const ButtonFilter = ({ onFilterChange }) => {
-  const handleChange = (event) => {
+interface IButtonFilterProps {
+  onFilterChange: (filter: string) => void;
+}
+
+export const ButtonFilter = ({ onFilterChange }: IButtonFilterProps) => {
+  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     onFilterChange(event.target.value);
   };
   return (

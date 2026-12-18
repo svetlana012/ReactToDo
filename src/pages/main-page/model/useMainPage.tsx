@@ -1,10 +1,12 @@
 import { useState, useCallback } from "react";
-import { useTheme } from "@/shared/theme/ThemeContext.jsx";
+import { useTheme } from "@/shared/theme/ThemeContext.js";
 import { useTodo, NoteItem } from "@/entities/note";
 
+type TFilter = "ALL" | "COMPLETE" | "INCOMPLETE";
+
 export const useMainPage = () => {
-  const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("ALL");
+  const [search, setSearch] = useState<string>("");
+  const [filter, setFilter] = useState<TFilter>("ALL");
 
   const {
     notes,
@@ -16,17 +18,17 @@ export const useMainPage = () => {
     isLoading,
   } = useTodo(filter);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isEditNoteModalOpen, setIsEditNoteModalOpen] = useState(false);
-  const [editingNoteId, setEditingNoteId] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [isEditNoteModalOpen, setIsEditNoteModalOpen] = useState<boolean>(false);
+  const [editingNoteId, setEditingNoteId] = useState<number | null>(null);
 
   const { theme } = useTheme();
 
-  const openModal = () => {
+  const openModal = (): void => {
     setIsModalOpen(true);
   };
 
-  const closeModal = () => {
+  const closeModal = (): void => {
     setIsModalOpen(false);
   };
 
@@ -46,12 +48,12 @@ export const useMainPage = () => {
       ));
   };
 
-  const openEditNoteModal = useCallback((id) => {
+  const openEditNoteModal = useCallback((id: number): void => {
     setIsEditNoteModalOpen(true);
     setEditingNoteId(id);
   }, []);
 
-  const closeEditNoteModal = () => {
+  const closeEditNoteModal = (): void => {
     setIsEditNoteModalOpen(false);
     setEditingNoteId(null);
   };

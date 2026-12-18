@@ -5,7 +5,14 @@ import { Modal } from "@/shared/ui";
 
 import styles from "./EditNoteModal.module.scss";
 
-export const EditNoteModal = ({ id, title, onEdit, onClose }) => {
+interface IEditNoteModalProps {
+  id: string;
+  title: string;
+  onEdit: (id: string, newTitle: string) => Promise<boolean>;
+  onClose: () => void;
+}
+
+export const EditNoteModal = ({ id, title, onEdit, onClose }: IEditNoteModalProps) => {
   const [value, setValue] = useState(title);
   const [error, setError] = useState("");
 
