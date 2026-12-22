@@ -1,12 +1,14 @@
+import { EFilter } from "@/entities/note/model/useTodo";
 import styles from "./ButtonFilter.module.scss";
+import type { ChangeEvent } from "react";
 
 interface IButtonFilterProps {
-  onFilterChange: (filter: string) => void;
+  onFilterChange: (filter: EFilter) => void;
 }
 
 export const ButtonFilter = ({ onFilterChange }: IButtonFilterProps) => {
-  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    onFilterChange(event.target.value);
+  const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    onFilterChange(event.target.value as EFilter);
   };
   return (
     <select
@@ -14,13 +16,13 @@ export const ButtonFilter = ({ onFilterChange }: IButtonFilterProps) => {
       aria-label="Filter"
       onChange={handleChange}
     >
-      <option value="ALL" className={styles.filter__option}>
+      <option value={EFilter.ALL} className={styles.filter__option}>
         ALL
       </option>
-      <option value="COMPLETE" className={styles.filter__option}>
+      <option value={EFilter.COMPLETE} className={styles.filter__option}>
         COMPLETE
       </option>
-      <option value="INCOMPLETE" className={styles.filter__option}>
+      <option value={EFilter.INCOMPLETE} className={styles.filter__option}>
         INCOMPLETE
       </option>
     </select>

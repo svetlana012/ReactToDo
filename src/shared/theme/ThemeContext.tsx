@@ -1,7 +1,9 @@
 import { createContext, useState, useContext, useEffect } from "react";
+import type { ReactNode } from "react";
+import type { JSX } from "react/jsx-runtime";
 
 interface IThemeProvider {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export type Theme = "light" | "dark";
@@ -20,9 +22,9 @@ export const useTheme = (): IThemeContext => useContext(ThemeContext);
 
 export const ThemeProvider = ({
   children,
-}: IThemeProvider): React.JSX.Element => {
+}: IThemeProvider): JSX.Element => {
   const [theme, setTheme] = useState<Theme>(() => {
-    return localStorage.getItem("theme") || "light";
+    return localStorage.getItem("theme") as Theme || "light";
   });
 
   useEffect(() => {

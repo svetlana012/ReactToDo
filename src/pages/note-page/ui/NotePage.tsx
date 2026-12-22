@@ -5,15 +5,19 @@ import styles from "@/pages/note-page/ui/NotePage.module.scss";
 import { EditNoteModal } from "@/features/edit-note";
 import { notesAPI } from "@/entities/note/api/notesAPI";
 import { Loader } from "@/shared/ui";
+import type { INotes } from "@/entities/note/api/notesAPI";
 
+interface ServerError extends Error {
+  status?: number;
+}
 
 export const NotePage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [note, setNote] = useState<INotes | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
-  const [actionError, setActionError] = useState<Error | null>(null);
+  const [error, setError] = useState<ServerError | null>(null);
+  const [actionError, setActionError] = useState<ServerError | null>(null);
   const [isEditNoteModalOpen, setIsEditNoteModalOpen] = useState(false);
   const { theme } = useTheme();
 
@@ -31,15 +35,21 @@ export const NotePage = () => {
     try {
       await notesAPI.updateNote(id, newTitle);
 
-      setNote((prev) => ({
-        ...prev,
-        title: newTitle,
-      }));
+      setNote((prev) => {
+        if (!prev) return null;
+
+        return {
+          ...prev,
+          title: newTitle,
+        };
+      });
 
       setIsEditNoteModalOpen(false);
       return true;
     } catch (err) {
-      setActionError(err.message);
+      if (err instanceof Error) {
+        setActionError(err);
+      }
       return false;
     }
   };
@@ -47,10 +57,12 @@ export const NotePage = () => {
   const handleDelete = async () => {
     setActionError(null);
     try {
-      await notesAPI.deleteNote(id);
+      await notesAPI.deleteNote(Number(id));
       navigate("/");
     } catch (err) {
-      setActionError(err.message);
+      if (err instanceof Error) {
+        setActionError(err);
+      }
     }
   };
 
@@ -58,12 +70,14 @@ export const NotePage = () => {
     setIsLoading(true);
     setError(null);
     notesAPI
-      .getNoteById(id)
+      .getNoteById(Number(id))
       .then((data) => {
         setNote(data);
       })
       .catch((err) => {
-        setError(err);
+        if (err instanceof Error) {
+          setError(err);
+        }
       })
       .finally(() => {
         setIsLoading(false);
@@ -71,7 +85,7 @@ export const NotePage = () => {
   };
 
   useEffect(() => {
-    loadNote(id);
+    loadNote();
   }, [id]);
 
   if (isLoading) {
@@ -86,9 +100,13 @@ export const NotePage = () => {
     return (
       <div>
         <div>Ошибка: {error.message}</div>
-        <button onClick={() => loadNote(id)}>Попробовать снова</button>
+        <button onClick={() => loadNote()}>Попробовать снова</button>
       </div>
     );
+  }
+
+  if (!note) {
+    return null;
   }
 
   return (

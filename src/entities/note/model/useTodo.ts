@@ -2,10 +2,10 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { notesAPI } from "../api/notesAPI";
 import type { INotes } from "../api/notesAPI";
 
-interface IFilter {
-  ALL: "ALL";
-  COMPLETE: "COMPLETE";
-  INCOMPLETE: "INCOMPLETE";
+export enum EFilter {
+  ALL = "ALL",
+  COMPLETE = "COMPLETE",
+  INCOMPLETE = "INCOMPLETE"
 };
 
 interface IUseTodo {
@@ -20,7 +20,7 @@ interface IUseTodo {
 
 type TNewNote = Omit<INotes, "id">;
 
-export const useTodo = (filter: IFilter[keyof IFilter]): IUseTodo => {
+export const useTodo = (filter: EFilter): IUseTodo => {
   const [notes, setNotes] = useState<INotes[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 

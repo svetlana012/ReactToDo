@@ -1,6 +1,7 @@
 import { useTheme } from "@/shared/theme/ThemeContext.js";
 
 import styles from "./ButtonTheme.module.scss";
+import type { JSX } from "react/jsx-runtime";
 
 export type Theme = "light" | "dark";
 

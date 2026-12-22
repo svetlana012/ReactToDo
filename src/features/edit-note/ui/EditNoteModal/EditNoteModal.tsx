@@ -1,14 +1,15 @@
 import { useState, useEffect, useRef } from "react";
 import clsx from "clsx";
+import type { ChangeEvent } from "react";
 
 import { Modal } from "@/shared/ui";
 
 import styles from "./EditNoteModal.module.scss";
 
 interface IEditNoteModalProps {
-  id: string;
+  id: number;
   title: string;
-  onEdit: (id: string, newTitle: string) => Promise<boolean>;
+  onEdit: (id: number, newTitle: string) => Promise<boolean>;
   onClose: () => void;
 }
 
@@ -16,13 +17,13 @@ export const EditNoteModal = ({ id, title, onEdit, onClose }: IEditNoteModalProp
   const [value, setValue] = useState(title);
   const [error, setError] = useState("");
 
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const handleChange = (event) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value);
     setError("");
   };

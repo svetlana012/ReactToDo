@@ -1,12 +1,11 @@
 import { useState, useCallback } from "react";
 import { useTheme } from "@/shared/theme/ThemeContext.js";
 import { useTodo, NoteItem } from "@/entities/note";
-
-type TFilter = "ALL" | "COMPLETE" | "INCOMPLETE";
+import { EFilter } from "@/entities/note/model/useTodo.js";
 
 export const useMainPage = () => {
   const [search, setSearch] = useState<string>("");
-  const [filter, setFilter] = useState<TFilter>("ALL");
+  const [filter, setFilter] = useState<EFilter>(EFilter.ALL);
 
   const {
     notes,
