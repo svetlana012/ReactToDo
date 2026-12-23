@@ -6,7 +6,7 @@ export interface INotes {
   isDone: boolean;
 };
 
-interface Error {
+interface ServerError extends Error {
     status?: number;
 }
 
@@ -22,7 +22,7 @@ const headers = {
 
 const checkResponse = (response: Response): Response => {
   if (!response.ok) {
-    const error = new Error(`Ошибка: ${response.status}`) as Error;
+    const error = new Error(`Ошибка: ${response.status}`) as ServerError;
     error.status = response.status;
     throw error;
   }

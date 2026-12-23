@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import clsx from "clsx";
 import { Modal, Loader } from "@/shared/ui";
 import styles from "./AddNoteModal.module.scss";
+import type { ChangeEvent } from "react";
 
 interface IAddNoteModalProps {
   onAdd: (title: string) => Promise<boolean>;
@@ -19,7 +20,7 @@ export const AddNoteModal = ({ onAdd, onClose }: IAddNoteModalProps) => {
     inputRef.current?.focus();
   }, []);
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value);
     setError("");
   };

@@ -1,6 +1,5 @@
 import { createContext, useState, useContext, useEffect } from "react";
-import type { ReactNode } from "react";
-import type { JSX } from "react/jsx-runtime";
+import type { ReactNode, JSX } from "react";
 
 interface IThemeProvider {
   children: ReactNode;

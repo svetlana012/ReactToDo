@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
-import { useTheme } from "@/shared/theme/ThemeContext.js";
+import { useTheme } from "@/shared/theme/ThemeContext";
 import { useTodo, NoteItem } from "@/entities/note";
-import { EFilter } from "@/entities/note/model/useTodo.js";
+import { EFilter } from "@/entities/note/model/useTodo";
 
 export const useMainPage = () => {
   const [search, setSearch] = useState<string>("");
@@ -23,11 +23,11 @@ export const useMainPage = () => {
 
   const { theme } = useTheme();
 
-  const openModal = (): void => {
+  const openModal = () => {
     setIsModalOpen(true);
   };
 
-  const closeModal = (): void => {
+  const closeModal = () => {
     setIsModalOpen(false);
   };
 
@@ -47,12 +47,12 @@ export const useMainPage = () => {
       ));
   };
 
-  const openEditNoteModal = useCallback((id: number): void => {
+  const openEditNoteModal = useCallback((id: number) => {
     setIsEditNoteModalOpen(true);
     setEditingNoteId(id);
   }, []);
 
-  const closeEditNoteModal = (): void => {
+  const closeEditNoteModal = () => {
     setIsEditNoteModalOpen(false);
     setEditingNoteId(null);
   };

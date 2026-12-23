@@ -1,17 +1,9 @@
 import { useTheme } from "@/shared/theme/ThemeContext.js";
-
 import styles from "./ButtonTheme.module.scss";
-import type { JSX } from "react/jsx-runtime";
-
-export type Theme = "light" | "dark";
-
-interface IButtonThemeProps {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-}
+import type { JSX } from "react";
 
 export const ButtonTheme = (): JSX.Element => {
-  const { theme, setTheme }: IButtonThemeProps = useTheme();
+  const { theme, setTheme } = useTheme();
 
   const handleClick = (): void => {
     setTheme(theme === "light" ? "dark" : "light");

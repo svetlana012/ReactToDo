@@ -1,11 +1,11 @@
 import useOutsideClick from "@/shared/lib/hooks/useOutsideClick";
-
+import type { ReactNode } from "react";
 import styles from "./Modal.module.scss";
 
 interface IModalProps {
   title?: string;
   onClose: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export const Modal = ({ title, onClose, children }: IModalProps) => {
