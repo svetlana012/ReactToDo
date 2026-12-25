@@ -1,6 +1,11 @@
 import styles from "./ButtonAdd.module.scss";
+import type { JSX } from "react";
 
-export const ButtonAdd = ({ onAddNote }) => {
+interface IButtonAddProps {
+  onAddNote: () => void;
+}
+
+export const ButtonAdd = ({ onAddNote }: IButtonAddProps): JSX.Element => {
   return (
     <button
       className={styles["add__btn"]}

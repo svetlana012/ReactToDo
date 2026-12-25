@@ -1,16 +1,17 @@
-import { useTheme } from "@/shared/theme/ThemeContext.jsx";
-
+import { useTheme } from "@/shared/theme/ThemeContext.js";
 import styles from "./ButtonTheme.module.scss";
+import type { JSX } from "react";
 
-export const ButtonTheme = () => {
+export const ButtonTheme = (): JSX.Element => {
   const { theme, setTheme } = useTheme();
-  const handleClick = () => {
+
+  const handleClick = (): void => {
     setTheme(theme === "light" ? "dark" : "light");
   };
 
   return (
     <button
-      className={styles.theme__btn}
+      className={styles["theme__btn"]}
       type="button"
       aria-label="Toggle theme"
       onClick={handleClick}

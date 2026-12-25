@@ -1,7 +1,12 @@
 import styles from './Search.module.scss';
+import type { ChangeEvent } from 'react';
 
-export const Search = ({ onSearch }) => {
-  const handleChange = (event) => {
+interface ISearchProps {
+  onSearch: (query: string) => void;
+}
+
+export const Search = ({ onSearch }: ISearchProps) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     onSearch(event.target.value);
   };
 

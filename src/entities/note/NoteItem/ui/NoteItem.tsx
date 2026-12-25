@@ -5,7 +5,16 @@ import { delay } from "@/shared/lib/utils/delay";
 
 import styles from "../ui/NoteItem.module.scss";
 
-export const NoteItem = ({ onToggle, onEdit, onDelete, id, isDone, title }) => {
+interface INoteItemProps {
+  onToggle: (id: number, isDone: boolean) => void;
+  onEdit: (id: number) => void;
+  onDelete: (id: number) => Promise<boolean>;
+  id: number;
+  isDone: boolean;
+  title: string;
+}
+
+export const NoteItem = ({ onToggle, onEdit, onDelete, id, isDone, title }: INoteItemProps) => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
 

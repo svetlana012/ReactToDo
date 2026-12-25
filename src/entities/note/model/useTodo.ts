@@ -1,8 +1,27 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { notesAPI } from "../api/notesAPI";
+import type { INotes } from "../api/notesAPI";
 
-export const useTodo = (filter) => {
-  const [notes, setNotes] = useState([]);
+export enum EFilter {
+  ALL = "ALL",
+  COMPLETE = "COMPLETE",
+  INCOMPLETE = "INCOMPLETE"
+};
+
+interface IUseTodo {
+  notes: INotes[];
+  addNote: (title: string) => Promise<boolean>;
+  deleteNote: (noteId: number) => Promise<boolean>;
+  toggleNote: (noteId: number, isDone: boolean) => Promise<void>;
+  updateNote: (id: number, newTitle: string) => Promise<boolean>;
+  filterToDos: INotes[];
+  isLoading: boolean;
+}
+
+type TNewNote = Omit<INotes, "id">;
+
+export const useTodo = (filter: EFilter): IUseTodo => {
+  const [notes, setNotes] = useState<INotes[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -20,8 +39,8 @@ export const useTodo = (filter) => {
     loadNotes();
   }, []);
 
-  const addNote = async (title) => {
-    const newNote = {
+  const addNote = async (title: string) => {
+    const newNote: TNewNote = {
       title,
       isDone: false,
     };
@@ -37,7 +56,7 @@ export const useTodo = (filter) => {
     }
   };
 
-  const deleteNote = useCallback(async (noteId) => {
+  const deleteNote = useCallback(async (noteId: number) => {
     try {
       await notesAPI.deleteNote(noteId);
       setNotes((prev) => prev.filter((note) => note.id !== noteId));
@@ -48,7 +67,7 @@ export const useTodo = (filter) => {
     }
   }, []);
 
-  const toggleNote = useCallback(async (noteId, isDone) => {
+  const toggleNote = useCallback(async (noteId: number, isDone: boolean) => {
     try {
       await notesAPI.toggleNote(noteId, isDone);
 
@@ -65,7 +84,7 @@ export const useTodo = (filter) => {
     }
   }, []);
 
-  const updateNote = useCallback(async (id, newTitle) => {
+  const updateNote = useCallback(async (id: number, newTitle: string) => {
     try {
       await notesAPI.updateNote(id, newTitle);
 
